@@ -1,0 +1,9 @@
+appId: com.example.aisyiyah_smartlife
+---
+- launchApp
+- tapOn: "Jadwal Kegiatan"
+- tapOn: "Filter"
+- tapOn: "Tingkatan"
+- tapOn: "Wilayah"
+- tapOn:
+    id: "Nama Tempat\nPilih Wilayah"

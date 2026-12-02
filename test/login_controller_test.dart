@@ -321,3 +321,5 @@ void main() {
     });
   });
 }
+
+// Semantic Commit: test(login): implementasi 20 skenario uji dan dokumentasi lengkap test double

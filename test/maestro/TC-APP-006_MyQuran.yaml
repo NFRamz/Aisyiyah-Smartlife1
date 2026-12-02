@@ -1,0 +1,34 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-006 Modul MyQuran"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke MyQuran
+- tapOn: "My Qur'an"
+- assertVisible: "My Qur'an"
+
+# 2. Test: Akses Fitur Utama (Ref: Unit Test Modul MyQuran - Smart Navigation)
+- tapOn: "Baca Al-Qur'an"
+- runFlow:
+    when:
+      visible: "Ya, paham"
+    commands:
+      - tapOn: "Ya, paham"
+- back
+- back
+
+- tapOn: "Jadwal Sholat"
+- assertVisible: "Jadwal Sholat"
+- back
+
+# 3. Test: Pin Layaran (Ref: Unit Test - Settings Persistence)
+- tapOn: "Pin Layar"
+- tapOn: "Pin Layar"
+
+# 4. Test: Navigasi AppBar Cerdas
+- tapOn: "Kembali"
+# Verifikasi kembali ke Home (Jika MyQuran bukan first page)
+
+
+- stopApp

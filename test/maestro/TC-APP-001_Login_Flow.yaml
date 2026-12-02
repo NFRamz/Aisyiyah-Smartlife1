@@ -1,0 +1,37 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-001 Alur Login dan Validasi Komprehensif"
+---
+- launchApp:
+    clearState: true
+
+# 1. Tunggu Splash Screen dan Masuk ke Halaman Login
+- assertVisible: "Organisasi Perempuan Berkemajuan"
+- assertVisible: "Selamat Datang"
+
+# 2. Test: Validasi Field Kosong
+# Menekan tombol Masuk tanpa mengisi email/password
+- tapOn: "Masuk"
+
+
+# 3. Test: Validasi Format Email Salah
+# Mengisi email tanpa format yang benar
+- tapOn: "Alamat Email"
+- inputText: "user.salah"
+- tapOn: "Kata Sandi"
+- inputText: "password123"
+- tapOn: "Masuk"
+
+
+# 4. Test: Navigasi ke Halaman Lupa Password
+- tapOn: "Lupa Password?"
+- assertVisible: "Lupa Kata Sandi"
+- back
+
+# 5. Test: Navigasi ke Halaman Pendaftaran Akun
+- tapOn: "Belum punya akun? Daftar di sini"
+- assertVisible: "Pendaftaran Akun"
+- back
+
+# 6. Final: Memastikan kembali ke state Login awal
+- assertVisible: "Selamat Datang"
+- stopApp

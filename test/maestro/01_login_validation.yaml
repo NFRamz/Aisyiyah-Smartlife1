@@ -1,0 +1,12 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-LOGIN-001 Validasi Form Login"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Selamat Datang"
+- tapOn: "Masuk"
+- tapOn: "Alamat Email"
+- inputText: "invalid-email"
+- tapOn: "Kata Sandi"
+- inputText: "123"
+- tapOn: "Masuk"

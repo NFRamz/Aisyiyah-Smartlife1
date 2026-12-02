@@ -1,0 +1,32 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-LOGIN-002 Proteksi Brute-force Login"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Selamat Datang"
+
+# Percobaan 1
+- tapOn: "Alamat Email"
+- inputText: "wrong@example.com"
+- tapOn: "Kata Sandi"
+- inputText: "wrongpass"
+- tapOn: "Masuk"
+- assertVisible: "Gagal Login"
+- assertVisible: "(Percobaan: 1/3)"
+
+# Percobaan 2
+- tapOn: "Alamat Email"
+- inputText: "wrong@example.com"
+- tapOn: "Kata Sandi"
+- inputText: "wrongpass"
+- tapOn: "Masuk"
+- assertVisible: "(Percobaan: 2/3)"
+
+# Percobaan 3 - Seharusnya Terblokir
+- tapOn: "Alamat Email"
+- inputText: "wrong@example.com"
+- tapOn: "Kata Sandi"
+- inputText: "wrongpass"
+- tapOn: "Masuk"
+- assertVisible: "Terblokir"
+- assertVisible: "3x Gagal login. Percobaan login ditangguhkan selama 2 menit."

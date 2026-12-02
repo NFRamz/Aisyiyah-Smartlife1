@@ -1,0 +1,21 @@
+appId: com.example.aisyiyah_smartlife
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible: "Selamat Datang.*"
+    commands:
+      - tapOn: "Alamat Email"
+      - eraseText: 50
+      - inputText: "ranting@gmail.com"
+      - tapOn: "Kata Sandi"
+      - eraseText: 50
+      - inputText: "admin123"
+      - tapOn: "Masuk"
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Beranda"
+    commands:
+      - assertVisible: "Beranda"

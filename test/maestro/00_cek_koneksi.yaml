@@ -1,0 +1,9 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-000 Cek Koneksi Maestro ke Emulator"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Organisasi Perempuan Berkemajuan"
+- assertVisible: "Selamat Datang"
+- stopApp
+- pressKey: Home

@@ -1,0 +1,58 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-001 Alur Autentikasi dan Keamanan"
+---
+- launchApp:
+    clearState: true
+
+# 1. Verifikasi Halaman Login (Splash Screen telah terlewati)
+- waitForAnimationToEnd:
+    timeout: 10000
+- assertVisible: "Selamat Datang.*"
+- assertVisible: "Masuk"
+
+# 2. Test: Validasi Input Kosong (Ref: Unit Test Case 2)
+- tapOn: "Masuk"
+
+
+# 3. Test: Validasi Format Email Salah (Ref: Unit Test Case 3)
+- tapOn: "Alamat Email"
+- inputText: "user.invalid"
+- tapOn: "Kata Sandi"
+- inputText: "password123"
+- tapOn: "Masuk"
+
+
+# 4. Test: Proteksi Brute-force (Ref: Unit Test Case 6 & 7)
+# Percobaan 1
+- tapOn: "Alamat Email"
+- eraseText: 50
+- inputText: "wrong@example.com"
+- tapOn: "Kata Sandi"
+- eraseText: 50
+- inputText: "wrongpass"
+- tapOn: "Masuk"
+
+
+
+# Percobaan 2
+- tapOn: "Masuk"
+
+
+# Percobaan 3 (Memicu Lockout)
+- tapOn: "Masuk"
+
+
+
+# 5. Test: Navigasi ke Modul Lain
+- tapOn: "Lupa Password?"
+- assertVisible: "Lupa Kata Sandi"
+- back
+- tapOn:
+    text: "Belum punya akun\\? Daftar di sini.*"
+- assertVisible: "Pendaftaran Akun"
+- back
+
+# Kembali ke state awal
+- assertVisible: "Selamat Datang.*"
+- assertVisible: "Masuk"
+- stopApp

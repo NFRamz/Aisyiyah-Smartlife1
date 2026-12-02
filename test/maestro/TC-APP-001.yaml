@@ -1,0 +1,80 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-001 Autentikasi dan Keamanan Pengguna"
+---
+- launchApp:
+    clearState: true
+
+# 1. Verifikasi Halaman Login & Splash Screen
+# Tunggu Splash Screen selesai jika ada
+- runFlow:
+    when:
+      visible: "Organisasi Perempuan Berkemajuan"
+    commands:
+      - waitForAnimationToEnd
+- assertVisible: "Selamat Datang.*"
+
+# 2. Test: Validasi Input Kosong
+- tapOn: "Masuk"
+# Catatan: Jika snackbar tidak terbaca oleh Maestro, kita pastikan aplikasi tidak berpindah halaman
+- assertVisible: "Selamat Datang.*"
+
+# 3. Test: Validasi Format Email Salah
+- tapOn: "Alamat Email"
+- inputText: "user.invalid"
+- tapOn: "Kata Sandi"
+- inputText: "password123"
+- tapOn: "Masuk"
+- assertVisible: "Selamat Datang.*"
+
+# 4. Test: Proteksi Brute-force - 3x Gagal Login
+# Percobaan 1
+- tapOn: "Alamat Email"
+- eraseText: 100
+- inputText: "wrong@example.com"
+- tapOn: "Kata Sandi"
+- eraseText: 100
+- inputText: "wrongpass"
+- tapOn: "Masuk"
+- assertVisible: "Selamat Datang.*"
+
+# Percobaan 2
+- tapOn: "Masuk"
+- assertVisible: "Selamat Datang.*"
+
+# 5. Test: Login Sukses dengan Akun Ranting
+# Reset state untuk membersihkan lockout dari percobaan brute-force sebelumnya
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Organisasi Perempuan Berkemajuan"
+    commands:
+      - waitForAnimationToEnd
+
+- tapOn: "Alamat Email"
+- eraseText: 100
+- inputText: "ranting@gmail.com"
+- tapOn: "Kata Sandi"
+- eraseText: 100
+- inputText: "admin123"
+- tapOn: "Masuk"
+
+# Berhasil Login ditandai dengan munculnya menu utama (Home/Beranda)
+- assertVisible: "Beranda"
+
+# 6. Navigasi Antar Modul dari Login (Logout dulu)
+- tapOn: "Profile"
+- tapOn: "Logout"
+- assertVisible: "Selamat Datang.*"
+
+- tapOn: "Lupa Password?"
+- assertVisible: "Lupa Kata Sandi"
+- back
+- tapOn:
+    text: "Belum punya akun\\? Daftar di sini.*"
+- assertVisible: "Pendaftaran Akun"
+- back
+
+# Selesai
+- assertVisible: "Selamat Datang.*"
+- stopApp

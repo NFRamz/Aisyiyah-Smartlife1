@@ -1,0 +1,21 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-002 Modul Donasi"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke Modul Donasi
+# Geser menu ke kiri untuk menemukan item "Donasi"
+- swipe:
+    direction: LEFT
+    duration: 500
+- tapOn: "Donasi"
+- assertVisible: "Program Donasi"
+
+# 2. Test: Pencarian Donasi
+- tapOn: "Cari UMKM..."
+- inputText: "palestina"
+- pressKey: Enter
+- waitForAnimationToEnd
+- assertVisible: ".*palestina.*"
+

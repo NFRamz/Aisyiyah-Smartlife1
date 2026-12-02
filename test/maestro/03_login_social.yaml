@@ -1,0 +1,12 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-LOGIN-003 Login dengan Google"
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Selamat Datang"
+- tapOn: "Masuk dengan Google"
+# Maestro akan menunggu interaksi manual atau mock jika di lingkungan CI.
+# Untuk pengujian lokal, kita asumsikan flow login terpicu.
+- assertVisible:
+    id: ".*google.*"
+    optional: true

@@ -1,0 +1,17 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-001 Alur Login dan Validasi"
+---
+- launchApp:
+    clearState: true
+
+# 1. Pastikan Splash Screen selesai dan masuk ke Login
+- assertVisible: "Organisasi Perempuan Berkemajuan"
+- assertVisible: "Selamat Datang"
+
+# 3. Test: Validasi Format Email Salah (Unit Test Case 3)
+- tapOn: "Alamat Email"
+- inputText: "user.tanpa.email"
+- tapOn: "Kata Sandi"
+- inputText: "password123"
+- tapOn: "Masuk"
+- stopApp

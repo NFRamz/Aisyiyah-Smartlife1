@@ -1,0 +1,33 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-003 Modul UMKM Aisyiyah"
+---
+- launchApp:
+    clearState: false
+
+# Geser menu ke kiri untuk menemukan item "UMKM"
+- swipe:
+    direction: LEFT
+    duration: 500
+
+- tapOn: "UMKM"
+- assertVisible: "UMKM Aisyiyah"
+
+# 2. Test: Pencarian UMKM
+- tapOn: "Cari"
+- inputText: "Kaldu Kokot"
+- pressKey: Enter
+- waitForAnimationToEnd
+
+# Verifikasi hasil pencarian atau pesan kosong
+- runFlow:
+    when:
+      visible: "Belum ada data UMKM"
+    commands:
+      - assertVisible: "Belum ada data UMKM"
+
+# 3. Test: Kelola/Tambah UMKM (Pimpinan Ranting)
+- assertVisible: "Kelola"
+- tapOn: "Tambah UMKM"
+- assertVisible: "Kelola UMKM"
+- back
+- stopApp

@@ -1,0 +1,61 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-007 Pendaftaran Akun (SignUp)"
+---
+- launchApp:
+    clearState: true
+
+# 1. Navigasi ke SignUp
+- tapOn: "Belum punya akun? Daftar di sini"
+- assertVisible: "Pendaftaran Akun"
+
+# 2. Step: Membership (Ref: Unit Test Modul SignUp - Step Validation)
+- assertVisible: "Apakah anda anggota Aisyiyah?"
+- tapOn: "Ya, Saya anggota Aisyiyah"
+
+# 3. Step: Email
+- tapOn: "Email *"
+- inputText: "newuser@example.com"
+- tapOn: "Lanjut"
+
+# 4. Step: Nama
+- tapOn: "Nama Depan *"
+- inputText: "Fulan"
+- tapOn: "Nama Belakang (Opsional)"
+- inputText: "Aisyiyah"
+- tapOn: "Lanjut"
+
+# 5. Step: Telepon
+- tapOn: "No. Telepon (Opsional)"
+- inputText: "081234567890"
+- tapOn: "Lanjut"
+
+# 6. Step: Lokasi (Ref: Unit Test - Step Validation)
+- tapOn: "Wilayah (Provinsi) *"
+- scrollUntilVisible:
+    element: "Jawa Timur"
+    direction: DOWN
+- tapOn: "Jawa Timur"
+- tapOn: "Daerah (Kab/Kota) *"
+- scrollUntilVisible:
+    element: "Pamekasan"
+    direction: DOWN
+- tapOn: "Pamekasan"
+- tapOn: "Cabang *"
+- scrollUntilVisible:
+    element: "Pakong"
+    direction: DOWN
+- tapOn: "Pakong"
+- tapOn: "Lanjut"
+
+# 7. Step: Password
+- tapOn: "Kata Sandi *"
+- inputText: "admin123"
+- tapOn: "Konfirmasi Kata Sandi *"
+- inputText: "admin123"
+- tapOn: "Lanjut"
+
+# 8. Step: Success & Finish
+- assertVisible: "Pendaftaran Berhasil!"
+- tapOn: "Selesaikan & Masuk ke Beranda"
+
+- stopApp

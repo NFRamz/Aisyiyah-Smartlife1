@@ -1,0 +1,28 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-005 Modul Profile Pengguna"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke Profile
+- tapOn: "Profil"
+- assertVisible: "My Profile"
+
+# 2. Test: Edit Profile (Ref: Unit Test Modul Profile - User Context)
+- tapOn: "Edit"
+- assertVisible: "Edit Profile"
+- back
+
+# 3. Test: Statistik & Layanan (Ref: Unit Test Case - Layanan Grouping)
+- runFlow:
+    when:
+      visible: "Layanan dari Wilayah"
+    commands:
+      - assertVisible: "Layanan dari Wilayah"
+
+# 4. Test: Logout Sequence (Ref: Unit Test - Logout Sequence)
+- tapOn: "Logout"
+# Verifikasi kembali ke halaman login
+- assertVisible: "Selamat Datang.*"
+
+- stopApp

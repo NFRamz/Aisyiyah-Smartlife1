@@ -1,0 +1,27 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-004 Modul Jadwal Kegiatan"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke Jadwal
+- tapOn: "Jadwal Kegiatan"
+- assertVisible: "Jadwal Kegiatan"
+
+# 2. Test: Filter Wilayah
+- tapOn: "Filter"
+- tapOn: "Tingkatan"
+- tapOn: "Wilayah"
+- tapOn: ".*Pilih Wilayah.*"
+- tapOn: ".*Jawa Timur.*"
+- tapOn: "Reset Filter"
+- back # Menutup bottom sheet filter jika masih terbuka
+
+# 3. Test: Detail & Polling Kehadiran
+- tapOn: ".*Jumat berkah.*"
+- assertVisible: "Deskripsi Kegiatan"
+- tapOn: "Saya Bersedia Hadir"
+- tapOn: "Batal Ikut Serta"
+- back
+
+- stopApp
